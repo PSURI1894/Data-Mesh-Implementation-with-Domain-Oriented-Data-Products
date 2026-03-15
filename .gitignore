@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.python-version
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+coverage.xml
+junit.xml
+
+# dbt
+data_products/**/target/
+data_products/**/dbt_packages/
+data_products/**/logs/
+.user.yml
+
+# Terraform
+**/.terraform/
+**/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+!example.tfvars
+
+# Protobuf / Buf
+gen/
+*.pb.go
+
+# Local infra / data
+.env
+.env.local
+*.log
+data/
+warehouse/
+minio-data/
+pg-data/
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Secrets
+*.pem
+*.key
+secrets/
