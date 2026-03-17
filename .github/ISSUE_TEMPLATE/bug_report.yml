@@ -1,0 +1,20 @@
+name: Bug report
+description: Report a platform toolkit or module defect
+labels: ["bug", "needs-triage"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      placeholder: |
+        dpctl validate data_products/...
+  - type: input
+    id: version
+    attributes:
+      label: datamesh-platform version
