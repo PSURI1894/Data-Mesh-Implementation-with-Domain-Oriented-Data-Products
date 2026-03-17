@@ -1,0 +1,40 @@
+name: New data product request
+description: Propose a new domain-owned data product for the mesh
+title: "[product] <domain>.<name>"
+labels: ["data-product", "needs-triage"]
+body:
+  - type: input
+    id: id
+    attributes:
+      label: Proposed product id (<domain>.<name>)
+      placeholder: marketing.customer_360
+    validations:
+      required: true
+  - type: dropdown
+    id: classification
+    attributes:
+      label: Classification
+      options: [public, internal, confidential]
+    validations:
+      required: true
+  - type: dropdown
+    id: pii
+    attributes:
+      label: PII level
+      options: [none, quasi, direct]
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: Owning team contact (email)
+    validations:
+      required: true
+  - type: textarea
+    id: ports
+    attributes:
+      label: Output ports & expected consumers
+  - type: input
+    id: freshness
+    attributes:
+      label: Freshness SLA (e.g. 1h, 6h, 1d)
