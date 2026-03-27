@@ -1,0 +1,395 @@
+{
+  "$defs": {
+    "Classification": {
+      "description": "Data sensitivity classification (governs access + masking).",
+      "enum": [
+        "public",
+        "internal",
+        "confidential"
+      ],
+      "title": "Classification",
+      "type": "string"
+    },
+    "Contract": {
+      "additionalProperties": false,
+      "description": "A data contract binding an output port to a versioned Protobuf schema.",
+      "properties": {
+        "port": {
+          "title": "Port",
+          "type": "string"
+        },
+        "schema_uri": {
+          "description": "path to the .proto contract",
+          "title": "Schema Uri",
+          "type": "string"
+        },
+        "version": {
+          "description": "semantic version of the contract",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "port",
+        "schema_uri",
+        "version"
+      ],
+      "title": "Contract",
+      "type": "object"
+    },
+    "IcebergTable": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "partition_by": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Partition By",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "IcebergTable",
+      "type": "object"
+    },
+    "Infra": {
+      "additionalProperties": false,
+      "description": "Concrete infrastructure the platform provisions for the product.",
+      "properties": {
+        "tables": {
+          "items": {
+            "$ref": "#/$defs/IcebergTable"
+          },
+          "title": "Tables",
+          "type": "array"
+        },
+        "topics": {
+          "items": {
+            "$ref": "#/$defs/KafkaTopic"
+          },
+          "title": "Topics",
+          "type": "array"
+        }
+      },
+      "title": "Infra",
+      "type": "object"
+    },
+    "InputPort": {
+      "additionalProperties": false,
+      "description": "An upstream dependency this product reads from.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "ref": {
+          "description": "versioned URI of an upstream product, e.g. iceberg://sales.orders@v3",
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "ref"
+      ],
+      "title": "InputPort",
+      "type": "object"
+    },
+    "KafkaTopic": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "partitions": {
+          "default": 6,
+          "minimum": 1,
+          "title": "Partitions",
+          "type": "integer"
+        },
+        "retention_hours": {
+          "default": 168,
+          "minimum": 1,
+          "title": "Retention Hours",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "KafkaTopic",
+      "type": "object"
+    },
+    "Lifecycle": {
+      "description": "Where the product sits in its lifecycle.",
+      "enum": [
+        "draft",
+        "active",
+        "deprecated"
+      ],
+      "title": "Lifecycle",
+      "type": "string"
+    },
+    "OutputPort": {
+      "additionalProperties": false,
+      "description": "A published, versioned access point to the product's data.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/PortType"
+        },
+        "uri": {
+          "description": "versioned URI, e.g. iceberg://marketing.customer_360@v2",
+          "title": "Uri",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "uri",
+        "version"
+      ],
+      "title": "OutputPort",
+      "type": "object"
+    },
+    "PiiLevel": {
+      "description": "Presence of personally identifiable information.",
+      "enum": [
+        "none",
+        "quasi",
+        "direct"
+      ],
+      "title": "PiiLevel",
+      "type": "string"
+    },
+    "PortType": {
+      "description": "Output port substrate.",
+      "enum": [
+        "iceberg",
+        "kafka",
+        "api"
+      ],
+      "title": "PortType",
+      "type": "string"
+    },
+    "Runtime": {
+      "description": "Paved-road transformation runtimes.",
+      "enum": [
+        "dbt",
+        "spark",
+        "flink"
+      ],
+      "title": "Runtime",
+      "type": "string"
+    },
+    "SLA": {
+      "additionalProperties": false,
+      "description": "Service-level objectives the product owner commits to.",
+      "properties": {
+        "freshness_seconds": {
+          "description": "max age of the latest materialization",
+          "exclusiveMinimum": 0,
+          "title": "Freshness Seconds",
+          "type": "integer"
+        },
+        "completeness": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Completeness",
+          "type": "number"
+        },
+        "validity": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Validity",
+          "type": "number"
+        },
+        "availability": {
+          "default": 0.99,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Availability",
+          "type": "number"
+        }
+      },
+      "required": [
+        "freshness_seconds",
+        "completeness",
+        "validity"
+      ],
+      "title": "SLA",
+      "type": "object"
+    },
+    "Transform": {
+      "additionalProperties": false,
+      "description": "How the product is computed.",
+      "properties": {
+        "source": {
+          "description": "code repo / path to transformation code",
+          "title": "Source",
+          "type": "string"
+        },
+        "runtime": {
+          "$ref": "#/$defs/Runtime"
+        },
+        "schedule": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "cron or '@hourly' etc.",
+          "title": "Schedule"
+        }
+      },
+      "required": [
+        "source",
+        "runtime"
+      ],
+      "title": "Transform",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The fully-typed Data Product manifest.",
+  "properties": {
+    "id": {
+      "description": "<domain>.<name>",
+      "title": "Id",
+      "type": "string"
+    },
+    "domain": {
+      "title": "Domain",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "owner": {
+      "description": "owning team contact email",
+      "title": "Owner",
+      "type": "string"
+    },
+    "description": {
+      "minLength": 10,
+      "title": "Description",
+      "type": "string"
+    },
+    "classification": {
+      "$ref": "#/$defs/Classification"
+    },
+    "pii": {
+      "$ref": "#/$defs/PiiLevel",
+      "default": "none"
+    },
+    "lifecycle": {
+      "$ref": "#/$defs/Lifecycle",
+      "default": "draft"
+    },
+    "contracts": {
+      "items": {
+        "$ref": "#/$defs/Contract"
+      },
+      "title": "Contracts",
+      "type": "array"
+    },
+    "slas": {
+      "$ref": "#/$defs/SLA"
+    },
+    "infra": {
+      "$ref": "#/$defs/Infra"
+    },
+    "transforms": {
+      "$ref": "#/$defs/Transform"
+    },
+    "input_ports": {
+      "items": {
+        "$ref": "#/$defs/InputPort"
+      },
+      "title": "Input Ports",
+      "type": "array"
+    },
+    "output_ports": {
+      "items": {
+        "$ref": "#/$defs/OutputPort"
+      },
+      "minItems": 1,
+      "title": "Output Ports",
+      "type": "array"
+    },
+    "consumers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Consumers",
+      "type": "array"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "sample_query": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sample Query"
+    }
+  },
+  "required": [
+    "id",
+    "domain",
+    "name",
+    "owner",
+    "description",
+    "classification",
+    "slas",
+    "transforms",
+    "output_ports"
+  ],
+  "title": "Data Product Specification",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mesh.example.com/specs/data_product.schema.json"
+}
