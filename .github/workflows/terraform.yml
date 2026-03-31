@@ -1,0 +1,28 @@
+name: Terraform
+
+on:
+  pull_request:
+    paths: ["platform/terraform/**"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.5"
+      - name: Format check
+        run: terraform fmt -check -recursive platform/terraform
+      - name: Validate modules
+        run: |
+          for d in platform/terraform/modules/*/; do
+            echo "::group::validate $d"
+            terraform -chdir="$d" init -backend=false
+            terraform -chdir="$d" validate
+            echo "::endgroup::"
+          done
+      - name: tflint
+        uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: latest
