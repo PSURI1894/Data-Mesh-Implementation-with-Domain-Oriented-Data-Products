@@ -1,0 +1,19 @@
+# Federated ownership — each path routes review to its owning team.
+# Format: <path> <owner...>  (GitHub teams / users)
+
+# --- Platform team owns the paved road -------------------------------------
+/src/                         @PSURI1894
+/platform/                    @PSURI1894
+/governance/                  @PSURI1894
+/.github/                     @PSURI1894
+/docs/adr/                    @PSURI1894
+
+# --- Domain data product teams own their products --------------------------
+/data_products/sales/         @PSURI1894
+/data_products/marketing/     @PSURI1894
+/data_products/supply_chain/  @PSURI1894
+/data_products/finance/       @PSURI1894
+/data_products/hr/            @PSURI1894
+
+# --- Contracts are co-owned (producer + governance council) ----------------
+/contracts/                   @PSURI1894
