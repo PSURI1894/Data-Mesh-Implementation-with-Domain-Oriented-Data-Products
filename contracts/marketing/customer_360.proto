@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+// Contract for output port iceberg://marketing.customer_360@v2
+// Semantic version 2.3.0. CONFIDENTIAL + direct PII: governed at L0.
+package mesh.marketing.v2;
+
+import "common/v1/types.proto";
+
+message Customer360 {
+  string customer_id = 1;
+  string snapshot_date = 2;         // YYYY-MM-DD (partition key)
+
+  // PII — access row-level filtered + consent-audited.
+  string email = 3;
+  string display_name = 4;
+
+  // Behavioral features
+  mesh.common.v1.Money lifetime_value = 5; // LTV
+  int32 orders_count = 6;
+  double engagement_score = 7;      // 0..1
+  string segment = 8;               // champion | loyal | at_risk | churned
+
+  // Added 2.3.0 (optional):
+  optional double churn_probability = 9;
+}
