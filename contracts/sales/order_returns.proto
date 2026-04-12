@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+// Contract for output port iceberg://sales.order_returns@v2
+// Semantic version 2.0.1
+package mesh.sales.v2;
+
+import "common/v1/types.proto";
+
+enum ReturnReason {
+  RETURN_REASON_UNSPECIFIED = 0;
+  RETURN_REASON_DAMAGED = 1;
+  RETURN_REASON_WRONG_ITEM = 2;
+  RETURN_REASON_NO_LONGER_WANTED = 3;
+  RETURN_REASON_LATE_DELIVERY = 4;
+}
+
+message OrderReturn {
+  string return_id = 1;
+  string order_id = 2;
+  string order_line_id = 3;
+  int32 quantity = 4;
+  mesh.common.v1.Money refund_amount = 5;
+  ReturnReason reason_code = 6;
+  string return_date = 7; // YYYY-MM-DD (partition key)
+}

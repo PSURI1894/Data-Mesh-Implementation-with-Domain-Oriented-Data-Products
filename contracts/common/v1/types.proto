@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+// Shared semantic types used across domain contracts. Changes here ripple to
+// every consumer, so this package is governed at L0 by the council directly.
+package mesh.common.v1;
+
+// Money in minor units (cents) plus an ISO-4217 currency, avoiding floats.
+message Money {
+  sint64 amount_minor = 1;
+  string currency_code = 2; // ISO 4217, e.g. "USD"
+}
+
+// A classification tag carried alongside sensitive payloads.
+enum Classification {
+  CLASSIFICATION_UNSPECIFIED = 0;
+  CLASSIFICATION_PUBLIC = 1;
+  CLASSIFICATION_INTERNAL = 2;
+  CLASSIFICATION_CONFIDENTIAL = 3;
+}
+
+// Lineage hint embedded in event envelopes for OpenLineage correlation.
+message Provenance {
+  string producer_product_id = 1; // <domain>.<name>
+  string run_id = 2;              // OpenLineage runId (UUID)
+  string event_time = 3;         // RFC3339
+}

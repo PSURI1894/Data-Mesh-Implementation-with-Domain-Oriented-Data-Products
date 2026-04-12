@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+// Contract for output port iceberg://finance.revenue_recognition@v4
+// Semantic version 4.0.0 — REGULATED (ASC 606). CONFIDENTIAL.
+package mesh.finance.v4;
+
+import "common/v1/types.proto";
+
+message RecognizedRevenue {
+  string fiscal_period = 1;   // YYYY-MM (partition key)
+  string product_line = 2;
+  string region = 3;
+  mesh.common.v1.Money gross_revenue = 4;
+  mesh.common.v1.Money returns_amount = 5;
+  mesh.common.v1.Money deferred_amount = 6;
+  mesh.common.v1.Money recognized_revenue = 7;
+  string revenue_policy = 8;  // point_in_time | over_time
+}

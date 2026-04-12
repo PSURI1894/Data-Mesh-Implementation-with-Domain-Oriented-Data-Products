@@ -1,0 +1,16 @@
+version: v2
+modules:
+  - path: .
+    name: buf.build/mesh/data-contracts
+lint:
+  use:
+    - STANDARD
+  except:
+    - PACKAGE_VERSION_SUFFIX
+  enum_zero_value_suffix: _UNSPECIFIED
+  rpc_allow_same_request_response: false
+breaking:
+  use:
+    - FILE
+    - WIRE_JSON
+  ignore_unstable_packages: true

@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+// Contract for output port iceberg://marketing.campaign_attribution@v1
+// Semantic version 1.4.0
+package mesh.marketing.v1;
+
+import "common/v1/types.proto";
+
+message AttributionRow {
+  string attribution_date = 1; // YYYY-MM-DD (partition key)
+  string campaign_id = 2;
+  string customer_id = 3;
+  string touch_position = 4;   // first | mid | last
+  double weight = 5;           // position-based model weight
+  mesh.common.v1.Money attributed_revenue = 6;
+}

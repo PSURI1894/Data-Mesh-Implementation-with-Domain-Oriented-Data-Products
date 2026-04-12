@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+// Contract for output port iceberg://sales.orders@v3
+// Semantic version 3.1.0 — see data_products/sales/orders/data_product.yaml
+package mesh.sales.v3;
+
+import "common/v1/types.proto";
+
+// One row per order line in the curated sales.orders fact.
+message OrderLine {
+  string order_id = 1;
+  string order_line_id = 2;
+  string customer_id = 3;        // surrogate key; not directly identifying
+  string sku = 4;
+  int32 quantity = 5;
+  mesh.common.v1.Money gross_amount = 6;
+  mesh.common.v1.Money net_amount = 7;   // gross minus line discounts
+  string order_date = 8;         // YYYY-MM-DD (partition key)
+  string channel = 9;            // web | retail | partner
+
+  // Added in 3.1.0 (optional → patch/minor compatible):
+  optional string promotion_code = 10;
+}
