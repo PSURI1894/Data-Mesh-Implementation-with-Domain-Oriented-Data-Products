@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+// Contract for output port iceberg://finance.cost_allocation@v1
+// Semantic version 1.0.0
+package mesh.finance.v1;
+
+import "common/v1/types.proto";
+
+message CostAllocationRow {
+  string billing_month = 1;  // YYYY-MM-01 (partition key)
+  string domain = 2;
+  string data_product_id = 3;
+  string resource = 4;        // storage_gb_month | trino_cpu_second | ...
+  double quantity = 5;
+  mesh.common.v1.Money cost = 6;
+  int64 queries = 7;
+}

@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+// Contract for output port iceberg://supply_chain.supplier_performance@v1
+// Semantic version 1.1.0
+package mesh.supply_chain.v1;
+
+message SupplierScorecard {
+  string supplier_id = 1;
+  string week = 2;            // ISO week, partition key
+  double otif_pct = 3;        // on-time-in-full %
+  double lead_time_days = 4;
+  double lead_time_variance = 5;
+  double defect_rate = 6;     // 0..1
+  int32 purchase_orders = 7;
+}

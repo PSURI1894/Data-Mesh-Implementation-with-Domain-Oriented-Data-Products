@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+// Contract for output port iceberg://hr.headcount@v1
+// Semantic version 1.0.0 — CONFIDENTIAL + direct PII. Row-level access only.
+package mesh.hr.v1;
+
+message HeadcountRow {
+  string snapshot_date = 1;  // YYYY-MM-DD (partition key)
+  string employee_id = 2;    // PII surrogate
+  string department = 3;
+  string org_scope = 4;      // row-level filter key
+  string job_level = 5;
+  string location = 6;
+  bool is_active = 7;
+}

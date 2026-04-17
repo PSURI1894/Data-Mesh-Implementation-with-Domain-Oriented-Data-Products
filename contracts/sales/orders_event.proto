@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+// Contract for output port kafka://sales.orders.events@v1 (CDC stream)
+// Semantic version 1.2.0
+package mesh.sales.events.v1;
+
+import "common/v1/types.proto";
+
+enum ChangeType {
+  CHANGE_TYPE_UNSPECIFIED = 0;
+  CHANGE_TYPE_INSERT = 1;
+  CHANGE_TYPE_UPDATE = 2;
+  CHANGE_TYPE_DELETE = 3;
+}
+
+message OrderLineChanged {
+  ChangeType change_type = 1;
+  string order_id = 2;
+  string order_line_id = 3;
+  string sku = 4;
+  int32 quantity = 5;
+  mesh.common.v1.Money net_amount = 6;
+  mesh.common.v1.Provenance provenance = 7;
+}
