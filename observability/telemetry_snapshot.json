@@ -1,0 +1,12 @@
+{
+  "_comment": "Latest per-product telemetry feeding the marketplace health score. age_seconds = seconds since last successful materialization; quality = severity-weighted DQ pass-rate; contract_stable = no pending breaking change.",
+  "sales.orders":                        {"age_seconds": 600,    "quality": 0.998, "contract_stable": true},
+  "sales.order_returns":                 {"age_seconds": 3200,   "quality": 0.991, "contract_stable": true},
+  "marketing.customer_360":              {"age_seconds": 9000,   "quality": 0.982, "contract_stable": true},
+  "marketing.campaign_attribution":      {"age_seconds": 70000,  "quality": 0.965, "contract_stable": false},
+  "supply_chain.inventory_positions":    {"age_seconds": 120,    "quality": 0.994, "contract_stable": true},
+  "supply_chain.supplier_performance":   {"age_seconds": 50000,  "quality": 0.972, "contract_stable": true},
+  "finance.revenue_recognition":         {"age_seconds": 18000,  "quality": 0.9995, "contract_stable": true},
+  "finance.cost_allocation":             {"age_seconds": 80000,  "quality": 0.95,  "contract_stable": true},
+  "hr.headcount":                        {"age_seconds": 40000,  "quality": 0.999, "contract_stable": true}
+}
