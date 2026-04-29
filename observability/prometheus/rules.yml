@@ -1,0 +1,44 @@
+groups:
+  - name: data-product-freshness
+    rules:
+      - alert: DataProductFreshnessSLOBurn
+        expr: |
+          (time() - data_product_last_success_timestamp_seconds)
+            > on(product) group_left data_product_freshness_sla_seconds
+        for: 10m
+        labels:
+          severity: page
+        annotations:
+          summary: "{{ $labels.product }} is stale beyond its freshness SLA"
+          runbook: docs/runbooks/sla-breach.md
+          # routes to the owning domain's on-call, not the platform team
+          oncall: "{{ $labels.oncall }}"
+
+      - alert: DataProductHealthWithheld
+        expr: data_product_health_score < 0.5
+        for: 15m
+        labels:
+          severity: warn
+        annotations:
+          summary: "{{ $labels.product }} health below marketplace threshold (withheld)"
+
+  - name: contract-governance
+    rules:
+      - alert: PendingBreakingContractChange
+        expr: data_product_contract_breaking_pending == 1
+        for: 0m
+        labels:
+          severity: warn
+        annotations:
+          summary: "{{ $labels.product }} has a pending breaking contract change"
+          runbook: docs/runbooks/contract-break.md
+
+  - name: platform-meta
+    rules:
+      - alert: ProvisioningSlow
+        expr: histogram_quantile(0.95, rate(platform_provision_seconds_bucket[1h])) > 900
+        for: 30m
+        labels:
+          severity: warn
+        annotations:
+          summary: "p95 time-to-provision a new product exceeded 15m"
