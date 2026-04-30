@@ -1,0 +1,17 @@
+[
+  {"domain": "sales", "product_id": "sales.orders", "resource": "storage_gb_month", "quantity": 4200, "queries": 0},
+  {"domain": "sales", "product_id": "sales.orders", "resource": "trino_cpu_second", "quantity": 1850000, "queries": 42000},
+  {"domain": "sales", "product_id": "sales.orders", "resource": "kafka_partition_hour", "quantity": 8640, "queries": 0},
+  {"domain": "sales", "product_id": "sales.order_returns", "resource": "storage_gb_month", "quantity": 320, "queries": 0},
+  {"domain": "sales", "product_id": "sales.order_returns", "resource": "trino_cpu_second", "quantity": 120000, "queries": 3100},
+  {"domain": "marketing", "product_id": "marketing.customer_360", "resource": "compute_dbu", "quantity": 5400, "queries": 0},
+  {"domain": "marketing", "product_id": "marketing.customer_360", "resource": "storage_gb_month", "quantity": 980, "queries": 0},
+  {"domain": "marketing", "product_id": "marketing.customer_360", "resource": "trino_cpu_second", "quantity": 940000, "queries": 21000},
+  {"domain": "marketing", "product_id": "marketing.campaign_attribution", "resource": "compute_dbu", "quantity": 1200, "queries": 4800},
+  {"domain": "supply_chain", "product_id": "supply_chain.inventory_positions", "resource": "kafka_partition_hour", "quantity": 17280, "queries": 0},
+  {"domain": "supply_chain", "product_id": "supply_chain.inventory_positions", "resource": "compute_dbu", "quantity": 7200, "queries": 0},
+  {"domain": "supply_chain", "product_id": "supply_chain.supplier_performance", "resource": "trino_cpu_second", "quantity": 60000, "queries": 900},
+  {"domain": "finance", "product_id": "finance.revenue_recognition", "resource": "trino_cpu_second", "quantity": 210000, "queries": 5600},
+  {"domain": "finance", "product_id": "finance.cost_allocation", "resource": "trino_cpu_second", "quantity": 45000, "queries": 1200},
+  {"domain": "hr", "product_id": "hr.headcount", "resource": "storage_gb_month", "quantity": 60, "queries": 350}
+]
