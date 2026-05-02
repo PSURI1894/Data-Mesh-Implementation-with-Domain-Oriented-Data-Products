@@ -1,0 +1,27 @@
+# DataHub ingestion recipe. The custom `mesh` source reads every
+# data_product.yaml and emits dataset + ownership + tag aspects, so the
+# marketplace reflects the manifests as the source of truth. Iceberg and Kafka
+# sources backfill physical-schema + profiling metadata.
+source:
+  type: "catalog.datahub.mesh_source.MeshProductSource"
+  config:
+    repo_root: "."
+
+# Physical metadata enrichment (run alongside the mesh source).
+---
+source:
+  type: iceberg
+  config:
+    catalog:
+      mesh:
+        type: rest
+        uri: "${ICEBERG_CATALOG_URI}"
+    profiling:
+      enabled: true
+      profile_table_level_only: true
+
+sink:
+  type: datahub-rest
+  config:
+    server: "${DATAHUB_GMS_URL}"
+    token: "${DATAHUB_TOKEN}"

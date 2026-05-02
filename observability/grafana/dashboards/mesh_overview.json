@@ -1,0 +1,51 @@
+{
+  "title": "Data Mesh — Marketplace & Domain Health",
+  "uid": "mesh-overview",
+  "schemaVersion": 39,
+  "tags": ["data-mesh", "marketplace", "governance"],
+  "timezone": "browser",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Products meeting L0 / L1 standards (%)",
+      "type": "stat",
+      "gridPos": {"h": 6, "w": 8, "x": 0, "y": 0},
+      "targets": [{"expr": "100 * sum(data_product_l0_pass) / count(data_product_l0_pass)"}]
+    },
+    {
+      "id": 2,
+      "title": "Domain leaderboard — SLA compliance",
+      "type": "bargauge",
+      "gridPos": {"h": 6, "w": 8, "x": 8, "y": 0},
+      "targets": [{"expr": "avg by (domain) (data_product_freshness_compliance)"}]
+    },
+    {
+      "id": 3,
+      "title": "Cost per query by domain ($)",
+      "type": "table",
+      "gridPos": {"h": 6, "w": 8, "x": 16, "y": 0},
+      "targets": [{"expr": "sum by (domain) (data_product_cost_usd) / sum by (domain) (data_product_query_count)"}]
+    },
+    {
+      "id": 4,
+      "title": "Marketplace health score (per product)",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 6},
+      "targets": [{"expr": "data_product_health_score"}]
+    },
+    {
+      "id": 5,
+      "title": "Lineage event volume (events/s)",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 14},
+      "targets": [{"expr": "rate(openlineage_events_total[5m])"}]
+    },
+    {
+      "id": 6,
+      "title": "Time-to-first-byte for new products (p95)",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 14},
+      "targets": [{"expr": "histogram_quantile(0.95, rate(platform_provision_seconds_bucket[1h]))"}]
+    }
+  ]
+}

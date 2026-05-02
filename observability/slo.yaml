@@ -1,0 +1,28 @@
+# Per-product SLOs. Breaching >50% of the error budget pages the OWNING
+# domain's on-call (each domain owns its rotation, not the platform team).
+defaults:
+  availability_target: 0.99
+  freshness_compliance_target: 0.99    # rho
+  error_budget_window: 30d
+
+products:
+  sales.orders:
+    freshness_seconds: 3600
+    freshness_compliance_target: 0.995
+    oncall: sales-oncall
+  marketing.customer_360:
+    freshness_seconds: 21600
+    freshness_compliance_target: 0.99
+    oncall: marketing-oncall
+  supply_chain.inventory_positions:
+    freshness_seconds: 900
+    freshness_compliance_target: 0.995
+    oncall: supplychain-oncall
+  finance.revenue_recognition:
+    freshness_seconds: 43200
+    freshness_compliance_target: 0.999
+    oncall: finance-oncall
+  hr.headcount:
+    freshness_seconds: 86400
+    freshness_compliance_target: 0.99
+    oncall: hr-oncall
