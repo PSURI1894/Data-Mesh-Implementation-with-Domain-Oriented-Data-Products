@@ -1,0 +1,48 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: data-product
+  title: New Data Product
+  description: Scaffold a domain-owned data product (manifest + contract + transform).
+  tags: [data-mesh, recommended]
+spec:
+  owner: platform-team
+  type: data-product
+  parameters:
+    - title: Identity
+      required: [domain, name, owner, classification]
+      properties:
+        domain:
+          title: Domain
+          type: string
+          enum: [sales, marketing, supply_chain, finance, hr]
+        name:
+          title: Product name (snake_case)
+          type: string
+          pattern: "^[a-z][a-z0-9_]*$"
+        owner:
+          title: Owning team contact (email)
+          type: string
+        classification:
+          title: Classification
+          type: string
+          enum: [public, internal, confidential]
+          default: internal
+  steps:
+    - id: scaffold
+      name: Run dpctl scaffold
+      action: run:command
+      input:
+        command: dpctl
+        args: ["scaffold", "--domain", "${{ parameters.domain }}", "--name", "${{ parameters.name }}", "--owner", "${{ parameters.owner }}", "--classification", "${{ parameters.classification }}"]
+    - id: pr
+      name: Open PR into develop
+      action: publish:github:pull-request
+      input:
+        repoUrl: github.com?owner=PSURI1894&repo=Data-Mesh-Implementation-with-Domain-Oriented-Data-Products
+        branchName: "feat/${{ parameters.domain }}-${{ parameters.name }}"
+        title: "feat(${{ parameters.domain }}): add ${{ parameters.name }} data product"
+  output:
+    links:
+      - title: Open manifest
+        url: ./data_products/${{ parameters.domain }}/${{ parameters.name }}/data_product.yaml
