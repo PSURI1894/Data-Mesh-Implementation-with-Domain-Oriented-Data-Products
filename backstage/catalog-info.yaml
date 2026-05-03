@@ -1,0 +1,30 @@
+apiVersion: backstage.io/v1alpha1
+kind: Domain
+metadata:
+  name: data-mesh
+  description: Enterprise data mesh — domains, products and the self-serve platform.
+spec:
+  owner: platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: self-serve-data-platform
+  description: dpctl + Terraform modules + governance + catalog.
+spec:
+  owner: platform-team
+  domain: data-mesh
+---
+# Each data product surfaces as a Backstage Resource linking back to its manifest.
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: sales-orders
+  description: iceberg://sales.orders@v3
+  annotations:
+    backstage.io/source-location: url:./data_products/sales/orders/
+  tags: [iceberg, gold, sales]
+spec:
+  type: data-product
+  owner: sales-data
+  system: self-serve-data-platform
