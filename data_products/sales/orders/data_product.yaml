@@ -1,0 +1,70 @@
+# Data Product Specification — source of truth for sales.orders
+# Owner: Sales domain data product team. Reviews routed via CODEOWNERS.
+id: sales.orders
+domain: sales
+name: orders
+owner: sales-data@example.com
+description: >-
+  Curated, deduplicated sales orders fact — one row per order line with
+  monetary amounts in reporting currency. The backbone fact other domains join.
+classification: internal
+pii: none
+lifecycle: active
+tags: [curated, fact, gold, sales]
+
+slas:
+  freshness_seconds: 3600      # 1h
+  completeness: 0.999
+  validity: 0.995
+  availability: 0.99
+
+transforms:
+  source: data_products/sales/orders/transform
+  runtime: dbt
+  schedule: "@hourly"
+
+infra:
+  tables:
+    - name: orders
+      partition_by: [order_date]
+  topics:
+    - name: sales.orders.events
+      partitions: 12
+      retention_hours: 336
+
+input_ports:
+  - name: raw_orders
+    ref: kafka://sales.raw_orders.events@v4
+  - name: fx_rates
+    ref: iceberg://finance.fx_rates@v2
+
+output_ports:
+  - name: table
+    type: iceberg
+    uri: iceberg://sales.orders@v3
+    version: 3
+    description: Iceberg table, partitioned by order_date, time-travel enabled.
+  - name: stream
+    type: kafka
+    uri: kafka://sales.orders.events@v1
+    version: 1
+    description: CDC change stream of order lines.
+
+contracts:
+  - port: table
+    schema_uri: contracts/sales/orders.proto
+    version: 3.1.0
+  - port: stream
+    schema_uri: contracts/sales/orders_event.proto
+    version: 1.2.0
+
+consumers:
+  - marketing.customer_360
+  - finance.revenue_recognition
+  - supply_chain.inventory_positions
+
+sample_query: |
+  SELECT order_date, SUM(net_amount) AS revenue
+  FROM iceberg.sales.orders
+  WHERE order_date >= DATE '2026-01-01'
+  GROUP BY 1 ORDER BY 1;
