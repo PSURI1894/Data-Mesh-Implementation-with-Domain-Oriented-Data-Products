@@ -1,0 +1,50 @@
+id: marketing.campaign_attribution
+domain: marketing
+name: campaign_attribution
+owner: marketing-data@example.com
+description: >-
+  Multi-touch attribution of revenue to marketing campaigns using a
+  position-based model over the customer_360 journey.
+classification: internal
+pii: quasi                     # customer_id quasi-identifier → privacy review
+lifecycle: active
+tags: [analytics, attribution, privacy-reviewed, marketing]
+
+slas:
+  freshness_seconds: 86400     # 1d
+  completeness: 0.97
+  validity: 0.97
+  availability: 0.98
+
+transforms:
+  source: data_products/marketing/campaign_attribution/transform
+  runtime: dbt
+  schedule: "@daily"
+
+infra:
+  tables:
+    - name: campaign_attribution
+      partition_by: [attribution_date]
+
+input_ports:
+  - name: customer_360
+    ref: iceberg://marketing.customer_360@v2
+
+output_ports:
+  - name: table
+    type: iceberg
+    uri: iceberg://marketing.campaign_attribution@v1
+    version: 1
+
+contracts:
+  - port: table
+    schema_uri: contracts/marketing/campaign_attribution.proto
+    version: 1.4.0
+
+consumers:
+  - finance.revenue_recognition
+
+sample_query: |
+  SELECT campaign_id, SUM(attributed_revenue) AS rev
+  FROM iceberg.marketing.campaign_attribution
+  GROUP BY 1 ORDER BY 2 DESC LIMIT 20;
