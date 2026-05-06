@@ -1,0 +1,52 @@
+id: sales.order_returns
+domain: sales
+name: order_returns
+owner: sales-data@example.com
+description: >-
+  Returned/refunded order lines with reason codes, linked back to sales.orders
+  for net-revenue calculations.
+classification: internal
+pii: none
+lifecycle: active
+tags: [curated, fact, sales]
+
+slas:
+  freshness_seconds: 7200      # 2h
+  completeness: 0.99
+  validity: 0.99
+  availability: 0.99
+
+transforms:
+  source: data_products/sales/order_returns/transform
+  runtime: dbt
+  schedule: "0 */2 * * *"
+
+infra:
+  tables:
+    - name: order_returns
+      partition_by: [return_date]
+
+input_ports:
+  - name: orders
+    ref: iceberg://sales.orders@v3
+  - name: raw_returns
+    ref: kafka://sales.raw_returns.events@v2
+
+output_ports:
+  - name: table
+    type: iceberg
+    uri: iceberg://sales.order_returns@v2
+    version: 2
+
+contracts:
+  - port: table
+    schema_uri: contracts/sales/order_returns.proto
+    version: 2.0.1
+
+consumers:
+  - finance.revenue_recognition
+
+sample_query: |
+  SELECT reason_code, COUNT(*) AS n
+  FROM iceberg.sales.order_returns
+  GROUP BY 1 ORDER BY 2 DESC;
