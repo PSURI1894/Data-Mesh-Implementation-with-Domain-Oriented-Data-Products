@@ -1,0 +1,60 @@
+id: marketing.customer_360
+domain: marketing
+name: customer_360
+owner: marketing-data@example.com
+description: >-
+  Unified customer profile blending sales behavior, campaign engagement and
+  support history into a single consumer-grade view used for segmentation.
+classification: confidential
+pii: direct                    # email, name → privacy review required (L0)
+lifecycle: active
+tags: [gold, customer, privacy-reviewed, marketing]
+
+slas:
+  freshness_seconds: 21600     # 6h
+  completeness: 0.98
+  validity: 0.98
+  availability: 0.99
+
+transforms:
+  source: data_products/marketing/customer_360/transform
+  runtime: spark
+  schedule: "0 */6 * * *"
+
+infra:
+  tables:
+    - name: customer_360
+      partition_by: [snapshot_date]
+
+input_ports:
+  - name: orders
+    ref: iceberg://sales.orders@v3
+  - name: returns
+    ref: iceberg://sales.order_returns@v2
+  - name: campaign_events
+    ref: kafka://marketing.campaign_events.events@v5
+
+output_ports:
+  - name: table
+    type: iceberg
+    uri: iceberg://marketing.customer_360@v2
+    version: 2
+  - name: api
+    type: api
+    uri: https://api.mesh/marketing.customer_360@v2
+    version: 2
+    description: Row-level-filtered REST access for activation tools.
+
+contracts:
+  - port: table
+    schema_uri: contracts/marketing/customer_360.proto
+    version: 2.3.0
+
+consumers:
+  - marketing.campaign_attribution
+
+sample_query: |
+  SELECT segment, COUNT(*) AS customers, AVG(ltv) AS avg_ltv
+  FROM iceberg.marketing.customer_360
+  WHERE snapshot_date = CURRENT_DATE
+  GROUP BY 1 ORDER BY 2 DESC;

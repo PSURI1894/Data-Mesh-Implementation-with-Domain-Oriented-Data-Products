@@ -1,0 +1,13 @@
+name: marketing_domain
+version: "1.0.0"
+config-version: 2
+profile: mesh
+
+model-paths: ["campaign_attribution/transform"]
+target-path: target
+
+models:
+  marketing_domain:
+    +materialized: incremental
+    +file_format: iceberg
+    +tags: ["marketing", "privacy-reviewed"]
