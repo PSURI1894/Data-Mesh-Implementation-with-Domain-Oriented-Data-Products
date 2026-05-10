@@ -1,0 +1,53 @@
+id: finance.revenue_recognition
+domain: finance
+name: revenue_recognition
+owner: finance-data@example.com
+description: >-
+  ASC 606 compliant recognized revenue by period, netting returns and applying
+  deferral schedules. Source of truth for the financial close.
+classification: confidential
+pii: none
+lifecycle: active
+tags: [gold, finance, regulated, privacy-reviewed]
+
+slas:
+  freshness_seconds: 43200     # 12h
+  completeness: 0.9999
+  validity: 0.999
+  availability: 0.999
+
+transforms:
+  source: data_products/finance/revenue_recognition/transform
+  runtime: dbt
+  schedule: "0 */12 * * *"
+
+infra:
+  tables:
+    - name: revenue_recognition
+      partition_by: [fiscal_period]
+
+input_ports:
+  - name: orders
+    ref: iceberg://sales.orders@v3
+  - name: returns
+    ref: iceberg://sales.order_returns@v2
+  - name: attribution
+    ref: iceberg://marketing.campaign_attribution@v1
+
+output_ports:
+  - name: table
+    type: iceberg
+    uri: iceberg://finance.revenue_recognition@v4
+    version: 4
+
+contracts:
+  - port: table
+    schema_uri: contracts/finance/revenue_recognition.proto
+    version: 4.0.0
+
+consumers: []
+
+sample_query: |
+  SELECT fiscal_period, SUM(recognized_revenue) AS rev
+  FROM iceberg.finance.revenue_recognition
+  GROUP BY 1 ORDER BY 1;
