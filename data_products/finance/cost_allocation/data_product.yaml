@@ -1,0 +1,50 @@
+id: finance.cost_allocation
+domain: finance
+name: cost_allocation
+owner: finance-data@example.com
+description: >-
+  Platform + cloud cost attributed to domains and data products for chargeback,
+  derived from resource tags. Feeds the domain cost leaderboard.
+classification: internal
+pii: none
+lifecycle: active
+tags: [finops, chargeback, finance]
+
+slas:
+  freshness_seconds: 86400     # 1d
+  completeness: 0.98
+  validity: 0.98
+  availability: 0.98
+
+transforms:
+  source: data_products/finance/cost_allocation/transform
+  runtime: dbt
+  schedule: "@daily"
+
+infra:
+  tables:
+    - name: cost_allocation
+      partition_by: [billing_month]
+
+input_ports:
+  - name: supplier_perf
+    ref: iceberg://supply_chain.supplier_performance@v1
+
+output_ports:
+  - name: table
+    type: iceberg
+    uri: iceberg://finance.cost_allocation@v1
+    version: 1
+
+contracts:
+  - port: table
+    schema_uri: contracts/finance/cost_allocation.proto
+    version: 1.0.0
+
+consumers: []
+
+sample_query: |
+  SELECT domain, SUM(cost_usd) AS spend
+  FROM iceberg.finance.cost_allocation
+  WHERE billing_month = DATE_TRUNC('month', CURRENT_DATE)
+  GROUP BY 1 ORDER BY 2 DESC;
