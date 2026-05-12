@@ -1,0 +1,53 @@
+id: hr.headcount
+domain: hr
+name: headcount
+owner: hr-data@example.com
+description: >-
+  Daily headcount and org-structure snapshot with strict row-level access.
+  Direct PII; access is consent-audited and row-filtered by org scope.
+classification: confidential
+pii: direct
+lifecycle: active
+tags: [hr, regulated, privacy-reviewed, restricted]
+
+slas:
+  freshness_seconds: 86400     # 1d
+  completeness: 0.999
+  validity: 0.999
+  availability: 0.99
+
+transforms:
+  source: data_products/hr/headcount/transform
+  runtime: dbt
+  schedule: "@daily"
+
+infra:
+  tables:
+    - name: headcount
+      partition_by: [snapshot_date]
+
+input_ports:
+  - name: hris_feed
+    ref: kafka://hr.hris_changes.events@v2
+
+output_ports:
+  - name: table
+    type: iceberg
+    uri: iceberg://hr.headcount@v1
+    version: 1
+    description: Row-level filtered by org_scope; access requires consent record.
+
+contracts:
+  - port: table
+    schema_uri: contracts/hr/headcount.proto
+    version: 1.0.0
+
+consumers:
+  - finance.cost_allocation
+
+sample_query: |
+  -- requires org-scope grant; rows filtered to caller's subtree
+  SELECT department, COUNT(*) AS heads
+  FROM iceberg.hr.headcount
+  WHERE snapshot_date = CURRENT_DATE
+  GROUP BY 1;
