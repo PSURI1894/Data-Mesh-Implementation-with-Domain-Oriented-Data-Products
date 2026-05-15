@@ -8,3 +8,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - contracts: tidy contracts internals note.
 - lineage: note lineage optimization.
 - quality: housekeeping note.
+- catalog: record catalog hardening note.
