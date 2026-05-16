@@ -10,3 +10,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - quality: housekeeping note.
 - catalog: record catalog hardening note.
 - v1.3.2 — iceberg: hardened and re-verified.
+- v1.3.3 — cost: hardened and re-verified.
