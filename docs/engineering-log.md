@@ -9,3 +9,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - lineage: note lineage optimization.
 - quality: housekeeping note.
 - catalog: record catalog hardening note.
+- v1.3.2 — iceberg: hardened and re-verified.
