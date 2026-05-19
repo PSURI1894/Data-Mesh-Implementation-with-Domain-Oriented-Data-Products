@@ -19,3 +19,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - supply-chain: add edge-case coverage note.
 - finance: tidy finance internals note.
 - spec: note spec optimization.
+- v1.3.5 — cli: hardened and re-verified.
