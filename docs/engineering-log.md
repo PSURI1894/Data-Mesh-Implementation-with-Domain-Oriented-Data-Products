@@ -21,3 +21,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - spec: note spec optimization.
 - v1.3.5 — cli: hardened and re-verified.
 - governance: record governance hardening note.
+- v1.3.6 — contracts: hardened and re-verified.
