@@ -26,3 +26,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - quality: tidy quality internals note.
 - catalog: note catalog optimization.
 - iceberg: housekeeping note.
+- cost: record cost hardening note.
