@@ -32,3 +32,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - terraform: tidy terraform internals note.
 - sales: note sales optimization.
 - marketing: housekeeping note.
+- supply-chain: record supply-chain hardening note.
