@@ -36,3 +36,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - v1.3.9 — finance: hardened and re-verified.
 - spec: add edge-case coverage note.
 - cli: tidy cli internals note.
+- governance: note governance optimization.
