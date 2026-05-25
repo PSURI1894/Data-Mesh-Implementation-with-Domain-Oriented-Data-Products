@@ -38,3 +38,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - cli: tidy cli internals note.
 - governance: note governance optimization.
 - v1.3.10 — contracts: hardened and re-verified.
+- lineage: record lineage hardening note.
