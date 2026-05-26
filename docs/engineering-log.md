@@ -39,3 +39,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - governance: note governance optimization.
 - v1.3.10 — contracts: hardened and re-verified.
 - lineage: record lineage hardening note.
+- v1.3.11 — quality: hardened and re-verified.
