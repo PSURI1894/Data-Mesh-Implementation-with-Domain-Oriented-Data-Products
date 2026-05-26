@@ -41,3 +41,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - lineage: record lineage hardening note.
 - v1.3.11 — quality: hardened and re-verified.
 - catalog: add edge-case coverage note.
+- iceberg: tidy iceberg internals note.
