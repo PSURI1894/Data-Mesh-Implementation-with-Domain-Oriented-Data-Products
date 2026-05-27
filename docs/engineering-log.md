@@ -44,3 +44,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - iceberg: tidy iceberg internals note.
 - cost: note cost optimization.
 - observability: housekeeping note.
+- backstage: record backstage hardening note.
