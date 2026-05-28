@@ -47,3 +47,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - backstage: record backstage hardening note.
 - v1.3.12 — terraform: hardened and re-verified.
 - v1.3.13 — sales: hardened and re-verified.
+- marketing: tidy marketing internals note.
