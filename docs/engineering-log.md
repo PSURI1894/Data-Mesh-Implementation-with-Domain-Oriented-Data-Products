@@ -45,3 +45,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - cost: note cost optimization.
 - observability: housekeeping note.
 - backstage: record backstage hardening note.
+- v1.3.12 — terraform: hardened and re-verified.
