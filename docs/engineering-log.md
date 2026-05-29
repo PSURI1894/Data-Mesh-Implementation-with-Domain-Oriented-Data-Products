@@ -49,3 +49,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - v1.3.13 — sales: hardened and re-verified.
 - marketing: tidy marketing internals note.
 - supply-chain: note supply-chain optimization.
+- finance: housekeeping note.
