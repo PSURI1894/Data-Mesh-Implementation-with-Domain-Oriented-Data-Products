@@ -50,3 +50,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - marketing: tidy marketing internals note.
 - supply-chain: note supply-chain optimization.
 - finance: housekeeping note.
+- spec: record spec hardening note.
