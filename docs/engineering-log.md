@@ -51,3 +51,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - supply-chain: note supply-chain optimization.
 - finance: housekeeping note.
 - spec: record spec hardening note.
+- v1.3.14 — cli: hardened and re-verified.
