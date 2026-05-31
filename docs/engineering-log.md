@@ -56,3 +56,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - contracts: tidy contracts internals note.
 - lineage: note lineage optimization.
 - v1.3.15 — quality: hardened and re-verified.
+- catalog: record catalog hardening note.
