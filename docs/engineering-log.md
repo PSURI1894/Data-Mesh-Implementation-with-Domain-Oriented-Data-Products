@@ -61,3 +61,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - cost: add edge-case coverage note.
 - observability: tidy observability internals note.
 - backstage: note backstage optimization.
+- terraform: housekeeping note.
