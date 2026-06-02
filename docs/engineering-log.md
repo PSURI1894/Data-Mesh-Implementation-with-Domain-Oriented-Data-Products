@@ -60,3 +60,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - v1.3.16 — iceberg: hardened and re-verified.
 - cost: add edge-case coverage note.
 - observability: tidy observability internals note.
+- backstage: note backstage optimization.
