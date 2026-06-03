@@ -63,3 +63,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - backstage: note backstage optimization.
 - terraform: housekeeping note.
 - sales: record sales hardening note.
+- v1.3.17 — marketing: hardened and re-verified.
