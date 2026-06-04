@@ -66,3 +66,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - v1.3.17 — marketing: hardened and re-verified.
 - v1.3.18 — supply-chain: hardened and re-verified.
 - finance: tidy finance internals note.
+- spec: note spec optimization.
