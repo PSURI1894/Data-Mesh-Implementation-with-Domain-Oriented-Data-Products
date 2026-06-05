@@ -68,3 +68,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - finance: tidy finance internals note.
 - spec: note spec optimization.
 - cli: housekeeping note.
+- governance: record governance hardening note.
