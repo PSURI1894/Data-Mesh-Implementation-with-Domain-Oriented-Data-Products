@@ -70,3 +70,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - cli: housekeeping note.
 - governance: record governance hardening note.
 - v1.3.19 — contracts: hardened and re-verified.
+- lineage: add edge-case coverage note.
