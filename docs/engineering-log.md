@@ -72,3 +72,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - v1.3.19 — contracts: hardened and re-verified.
 - lineage: add edge-case coverage note.
 - quality: tidy quality internals note.
+- catalog: note catalog optimization.
