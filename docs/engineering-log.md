@@ -75,3 +75,4 @@ Rolling notes on hardening, tuning and operational learnings across the mesh.
 - catalog: note catalog optimization.
 - v1.3.20 — iceberg: hardened and re-verified.
 - cost: record cost hardening note.
+- v1.3.21 — observability: hardened and re-verified.
