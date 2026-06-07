@@ -1,0 +1,60 @@
+id: supply_chain.inventory_positions
+domain: supply_chain
+name: inventory_positions
+owner: supplychain-data@example.com
+description: >-
+  Near-real-time inventory positions per SKU per warehouse, reconciled against
+  sales depletion. Streaming-first product with an Iceberg snapshot mirror.
+classification: internal
+pii: none
+lifecycle: active
+tags: [operational, inventory, supply_chain]
+
+slas:
+  freshness_seconds: 900       # 15m
+  completeness: 0.99
+  validity: 0.99
+  availability: 0.995
+
+transforms:
+  source: data_products/supply_chain/inventory_positions/transform
+  runtime: flink
+  schedule: "continuous"
+
+infra:
+  tables:
+    - name: inventory_positions
+      partition_by: [warehouse_id]
+  topics:
+    - name: supply_chain.inventory_positions.events
+      partitions: 24
+      retention_hours: 72
+
+input_ports:
+  - name: orders
+    ref: iceberg://sales.orders@v3
+  - name: warehouse_movements
+    ref: kafka://supply_chain.wms_movements.events@v3
+
+output_ports:
+  - name: stream
+    type: kafka
+    uri: kafka://supply_chain.inventory_positions.events@v2
+    version: 2
+  - name: table
+    type: iceberg
+    uri: iceberg://supply_chain.inventory_positions@v2
+    version: 2
+
+contracts:
+  - port: stream
+    schema_uri: contracts/supply_chain/inventory_position_event.proto
+    version: 2.1.0
+
+consumers:
+  - supply_chain.supplier_performance
+
+sample_query: |
+  SELECT warehouse_id, SUM(on_hand_qty) AS units
+  FROM iceberg.supply_chain.inventory_positions
+  GROUP BY 1 ORDER BY 2 DESC;

@@ -1,0 +1,50 @@
+id: supply_chain.supplier_performance
+domain: supply_chain
+name: supplier_performance
+owner: supplychain-data@example.com
+description: >-
+  Supplier scorecards: on-time-in-full (OTIF), lead-time variance and defect
+  rates, aggregated weekly for procurement negotiations.
+classification: confidential
+pii: none
+lifecycle: active
+tags: [analytics, supplier, privacy-reviewed, supply_chain]
+
+slas:
+  freshness_seconds: 86400     # 1d
+  completeness: 0.98
+  validity: 0.98
+  availability: 0.98
+
+transforms:
+  source: data_products/supply_chain/supplier_performance/transform
+  runtime: dbt
+  schedule: "@daily"
+
+infra:
+  tables:
+    - name: supplier_performance
+      partition_by: [week]
+
+input_ports:
+  - name: inventory
+    ref: iceberg://supply_chain.inventory_positions@v2
+
+output_ports:
+  - name: table
+    type: iceberg
+    uri: iceberg://supply_chain.supplier_performance@v1
+    version: 1
+
+contracts:
+  - port: table
+    schema_uri: contracts/supply_chain/supplier_performance.proto
+    version: 1.1.0
+
+consumers:
+  - finance.cost_allocation
+
+sample_query: |
+  SELECT supplier_id, AVG(otif_pct) AS otif
+  FROM iceberg.supply_chain.supplier_performance
+  GROUP BY 1 ORDER BY 2 ASC LIMIT 25;

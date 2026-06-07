@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: orders
+    description: "Output port iceberg://sales.orders@v3 — curated order lines."
+    config:
+      contract:
+        enforced: true       # dbt model contract == the data contract
+    columns:
+      - name: order_line_id
+        description: Natural key of a single order line.
+        data_tests: [not_null, unique]
+      - name: order_id
+        data_tests: [not_null]
+      - name: net_amount
+        description: Gross minus line discounts, reporting currency minor units.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+      - name: order_date
+        data_tests: [not_null]
+      - name: channel
+        data_tests:
+          - accepted_values:
+              values: ["web", "retail", "partner"]

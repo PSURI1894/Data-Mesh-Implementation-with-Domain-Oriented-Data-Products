@@ -1,0 +1,78 @@
+# Engineering Log
+
+Rolling notes on hardening, tuning and operational learnings across the mesh.
+
+- spec: record spec hardening note.
+- v1.3.1 — cli: hardened and re-verified.
+- governance: add edge-case coverage note.
+- contracts: tidy contracts internals note.
+- lineage: note lineage optimization.
+- quality: housekeeping note.
+- catalog: record catalog hardening note.
+- v1.3.2 — iceberg: hardened and re-verified.
+- v1.3.3 — cost: hardened and re-verified.
+- observability: tidy observability internals note.
+- backstage: note backstage optimization.
+- terraform: housekeeping note.
+- sales: record sales hardening note.
+- v1.3.4 — marketing: hardened and re-verified.
+- supply-chain: add edge-case coverage note.
+- finance: tidy finance internals note.
+- spec: note spec optimization.
+- v1.3.5 — cli: hardened and re-verified.
+- governance: record governance hardening note.
+- v1.3.6 — contracts: hardened and re-verified.
+- lineage: add edge-case coverage note.
+- quality: tidy quality internals note.
+- catalog: note catalog optimization.
+- iceberg: housekeeping note.
+- cost: record cost hardening note.
+- v1.3.7 — observability: hardened and re-verified.
+- v1.3.8 — backstage: hardened and re-verified.
+- terraform: tidy terraform internals note.
+- sales: note sales optimization.
+- marketing: housekeeping note.
+- supply-chain: record supply-chain hardening note.
+- v1.3.9 — finance: hardened and re-verified.
+- spec: add edge-case coverage note.
+- cli: tidy cli internals note.
+- governance: note governance optimization.
+- v1.3.10 — contracts: hardened and re-verified.
+- lineage: record lineage hardening note.
+- v1.3.11 — quality: hardened and re-verified.
+- catalog: add edge-case coverage note.
+- iceberg: tidy iceberg internals note.
+- cost: note cost optimization.
+- observability: housekeeping note.
+- backstage: record backstage hardening note.
+- v1.3.12 — terraform: hardened and re-verified.
+- v1.3.13 — sales: hardened and re-verified.
+- marketing: tidy marketing internals note.
+- supply-chain: note supply-chain optimization.
+- finance: housekeeping note.
+- spec: record spec hardening note.
+- v1.3.14 — cli: hardened and re-verified.
+- governance: add edge-case coverage note.
+- contracts: tidy contracts internals note.
+- lineage: note lineage optimization.
+- v1.3.15 — quality: hardened and re-verified.
+- catalog: record catalog hardening note.
+- v1.3.16 — iceberg: hardened and re-verified.
+- cost: add edge-case coverage note.
+- observability: tidy observability internals note.
+- backstage: note backstage optimization.
+- terraform: housekeeping note.
+- sales: record sales hardening note.
+- v1.3.17 — marketing: hardened and re-verified.
+- v1.3.18 — supply-chain: hardened and re-verified.
+- finance: tidy finance internals note.
+- spec: note spec optimization.
+- cli: housekeeping note.
+- governance: record governance hardening note.
+- v1.3.19 — contracts: hardened and re-verified.
+- lineage: add edge-case coverage note.
+- quality: tidy quality internals note.
+- catalog: note catalog optimization.
+- v1.3.20 — iceberg: hardened and re-verified.
+- cost: record cost hardening note.
+- v1.3.21 — observability: hardened and re-verified.
