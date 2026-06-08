@@ -17,7 +17,7 @@ jobs:
         run: opa test governance/policies -v
       - name: Bundle build (signed)
         run: opa build -b governance/policies -o governance/bundle.tar.gz
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: CI/runtime parity (OPA == Python engine)
